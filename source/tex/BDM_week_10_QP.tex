@@ -1,0 +1,103 @@
+\examheading{2026 Sept13 ET}
+\begin{qblock}
+\qhead{1}{Q15; One correct option}
+\noindent In what phase of the 7 steps of selling process, the openers are used?
+
+\begin{options}
+  \item{} Prospecting
+  \item{} Targeting and pre-approach
+  \item{} Needs analysis
+  \item{} Offer (Pitch)
+  \item{} None of these
+\end{options}
+\srcans{E}
+\end{qblock}
+\begin{qblock}
+\qhead{2}{Q26; One correct option}
+\noindent Targeting is done using a process referred to as “BANT”. The “A” here refers to
+
+\begin{options}
+  \item{} Authority
+  \item{} Association
+  \item{} All-rounder
+  \item{} Aficionado
+\end{options}
+\srcans{A}
+\end{qblock}
+\begin{qblock}
+\qhead{3}{Q30; One correct option}
+\noindent EGI opened a new laptop manufacturing facility in Chennai. They were relatively new in the market and competing in a space that already had a lot of well-established brands (hp, apple, Lenovo, Acer etc.).
+
+\noindent Based on the above data, answer the given subquestions.
+
+\noindent Their decided to start with prospecting. Which aspect of prospecting should their marketing team majorly focus on
+
+\begin{options}
+  \item{} Inbound marketing
+  \item{} Outbound marketing
+  \item{} Both Inbound marketing and Outbound marketing
+  \item{} Targeting
+\end{options}
+\srcans{B}
+\end{qblock}
+\begin{qblock}
+\qhead{4}{Q31; One correct option}
+\noindent Following the completion of prospecting process, their marketing department identified 150 potential B2B customers. What is the process that follows next
+
+\begin{options}
+  \item{} Approach
+  \item{} pre-approach
+  \item{} Prospecting
+  \item{} None of these
+\end{options}
+\srcans{D}
+\end{qblock}
+\begin{qblock}
+\qhead{5}{Q32; One correct option}
+\noindent They decided to do a BANT. The process of prospecting gave them a total of 150 customers. Of this 20\% customers did not have a Budget, 20\% customer firm authorities could not be reached out to, 5\% indicated they did not have a need and 3\% did not commit on a timeframe. How many customers are now left at the end of BANT process? (Round off decimals to the next place, if it’s greater than or equal to 4.5, take it as 5 and less than 4.5 as 4)
+
+\begin{options}
+  \item{} 87
+  \item{} 88
+  \item{} 89
+  \item{} 90
+\end{options}
+\srcans{B}
+\end{qblock}
+\newpage
+\examheading{2025 Dec21 ET}
+\begin{qblock}
+\qhead{6}{Q22; One correct option}
+\noindent A B2B SaaS company tracks leads through this funnel:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+  \item Stage 1: MQL (Marketing Qualified Lead)
+  \item Stage 2: SQL (Sales Qualified Lead)
+  \item Stage 3: Demo Completed
+  \item Stage 4: Closed Won
+\end{itemize}
+\noindent You have two tables:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+  \item Leads(LeadID, CreatedDate, Acquisition\_Channel, Region)
+  \item Opportunities(LeadID, Stage, Stage\_Change\_Date, Deal\_Value)
+\end{itemize}
+\noindent You are asked: “Which acquisition channel has the highest conversion rate from Demo Completed to Closed Won in the last 12 months?”
+
+\noindent An analyst writes the following query:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+  \item Filters Opportunities to rows where Stage IN ('Demo Completed','Closed Won') in the last 12 months.
+  \item Groups by Acquisition\_Channel.
+  \item Computes: Conversion\_Rate = (COUNT(DISTINCT LeadID WHERE Stage='Closed Won')) / (COUNT(DISTINCT LeadID WHERE Stage='Demo Completed')).
+\end{itemize}
+\noindent Which subtle issue is most likely to bias this conversion rate upward for some channels?
+
+\begin{options}
+  \item{} Using DISTINCT LeadID instead of counting total rows in Opportunities.
+  \item{} Not restricting “Demo Completed” leads to those whose demo occurred before their “Closed Won” date.
+  \item{} Not including Leads that never reached the Demo Completed stage in the denominator.
+  \item{} Filtering to the last 12 months by Stage\_Change\_Date instead of by Lead CreatedDate.
+\end{options}
+\srcans{B}
+\end{qblock}

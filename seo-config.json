@@ -1,0 +1,196 @@
+{
+  "site_url": "https://shiva-yadav-ds.github.io/BDM-WeekWise-Pyqs/",
+  "pdf_version": "535f227a455f",
+  "weeks": [
+    {
+      "id": 1,
+      "label": "Week-1",
+      "topic": "Introduction to economics and basic concepts",
+      "topics": [
+        "Economics, needs, wants and scarcity",
+        "Microeconomics and macroeconomics",
+        "Circular flow of the economy",
+        "Household consumption data and data sources (Census, NSS, CMIE)"
+      ],
+      "guide": [
+        "Read the full case text and every data table before choosing an answer.",
+        "For numerical answers, use the units and rounding that the question asks for.",
+        "Attempt each question before checking its supplied answer key."
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Week-2",
+      "topic": "Demand and supply",
+      "topics": [
+        "Demand and supply curves and market equilibrium",
+        "Price, income and cross-price elasticity",
+        "Normal, inferior and luxury goods",
+        "Utility, indifference curves and cost curves"
+      ],
+      "guide": [
+        "Read the full case text and every data table before choosing an answer.",
+        "For numerical answers, use the units and rounding that the question asks for.",
+        "Attempt each question before checking its supplied answer key."
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Week-3",
+      "topic": "Business basics: B2C, B2B and organisational buying",
+      "topics": [
+        "B2C and B2B markets, and services",
+        "Organisational buying behaviour and buying situations",
+        "Decision-making unit (DMU)",
+        "Sales techniques"
+      ],
+      "guide": [
+        "Read the full case text and every data table before choosing an answer.",
+        "For numerical answers, use the units and rounding that the question asks for.",
+        "Attempt each question before checking its supplied answer key."
+      ]
+    },
+    {
+      "id": 4,
+      "label": "Week-4",
+      "topic": "Excel for business data",
+      "topics": [
+        "Formulas, cell references and lookup functions",
+        "COUNTIF, COUNTIFS, SUBTOTAL and pivot tables",
+        "Choosing charts for business data",
+        "Cleaning and organising data"
+      ],
+      "guide": [
+        "Read the full case text and every data table before choosing an answer.",
+        "For numerical answers, use the units and rounding that the question asks for.",
+        "Attempt each question before checking its supplied answer key."
+      ]
+    },
+    {
+      "id": 5,
+      "label": "Week-5",
+      "topic": "Finance and accounts overview",
+      "topics": [
+        "Accounting concepts and principles",
+        "Balance sheet: assets, liabilities and capital",
+        "The accounting equation",
+        "Income statement, timing concepts and dividends"
+      ],
+      "guide": [
+        "Read the full case text and every data table before choosing an answer.",
+        "For numerical answers, use the units and rounding that the question asks for.",
+        "Attempt each question before checking its supplied answer key."
+      ]
+    },
+    {
+      "id": 6,
+      "label": "Week-6",
+      "topic": "Financial statements",
+      "topics": [
+        "Recording transactions and types of accounts",
+        "Inventory valuation and depreciation",
+        "Income statement, balance sheet and cash flow statement",
+        "Impact of transactions on the statements"
+      ],
+      "guide": [
+        "Read the full case text and every data table before choosing an answer.",
+        "For numerical answers, use the units and rounding that the question asks for.",
+        "Attempt each question before checking its supplied answer key."
+      ]
+    },
+    {
+      "id": 7,
+      "label": "Week-7",
+      "topic": "Financial statement analysis and ratios",
+      "topics": [
+        "Liquidity and solvency ratios",
+        "Efficiency (turnover) ratios",
+        "Profitability ratios",
+        "Market valuation ratios (EPS, P/E, dividend yield)"
+      ],
+      "guide": [
+        "Read the full case text and every data table before choosing an answer.",
+        "For numerical answers, use the units and rounding that the question asks for.",
+        "Attempt each question before checking its supplied answer key."
+      ]
+    },
+    {
+      "id": 8,
+      "label": "Week-8",
+      "topic": "Case study on financial statement analysis",
+      "topics": [
+        "Reading a company's financial statements",
+        "Computing and interpreting ratios in a case"
+      ],
+      "guide": [
+        "Read the full case text and every data table before choosing an answer.",
+        "For numerical answers, use the units and rounding that the question asks for.",
+        "Attempt each question before checking its supplied answer key."
+      ]
+    },
+    {
+      "id": 9,
+      "label": "Week-9",
+      "topic": "Management accounting",
+      "topics": [
+        "Uses of management accounting",
+        "Fixed, variable and other cost classifications",
+        "Break-even and make-or-buy decisions",
+        "Profit measures"
+      ],
+      "guide": [
+        "Read the full case text and every data table before choosing an answer.",
+        "For numerical answers, use the units and rounding that the question asks for.",
+        "Attempt each question before checking its supplied answer key."
+      ]
+    },
+    {
+      "id": 10,
+      "label": "Week-10",
+      "topic": "Seven steps of B2B professional selling",
+      "topics": [
+        "Prospecting and BANT",
+        "Approach and needs analysis",
+        "Offer, objections and negotiation",
+        "Closing and after-sales"
+      ],
+      "guide": [
+        "Read the full case text and every data table before choosing an answer.",
+        "For numerical answers, use the units and rounding that the question asks for.",
+        "Attempt each question before checking its supplied answer key."
+      ]
+    },
+    {
+      "id": 12,
+      "label": "Week-12",
+      "topic": "Service failure and recovery",
+      "topics": [
+        "Outcome and process failures",
+        "Service recovery in B2C and B2B"
+      ],
+      "guide": [
+        "Read the full case text and every data table before choosing an answer.",
+        "For numerical answers, use the units and rounding that the question asks for.",
+        "Attempt each question before checking its supplied answer key."
+      ]
+    },
+    {
+      "id": 13,
+      "label": "Older Syllabus",
+      "topic": "Older syllabus case studies",
+      "topics": [
+        "Industry analysis: classification, IIP, PMI, concentration ratio, HHI and Porter's five forces",
+        "Pricing strategies",
+        "Fabmart e-commerce case: Pareto, days of inventory and ledgers",
+        "Ace Gears manufacturing case: OEE, scrap, reorder point and safety stock",
+        "Tech Enterprises HR case: sourcing, job description and ranking candidates",
+        "PayBuddy fintech case: nudges, credit risk and A/B testing"
+      ],
+      "guide": [
+        "Read the full case text and every data table before choosing an answer.",
+        "For numerical answers, use the units and rounding that the question asks for.",
+        "Attempt each question before checking its supplied answer key."
+      ]
+    }
+  ]
+}
