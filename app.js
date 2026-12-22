@@ -4,20 +4,20 @@
  */
 
 const WEEKS_DATA = [
-  { id: 1, name: "Week-1", pdf: "output/pdf/BDM_week_1_QP.pdf", size: "214 KB" },
-  { id: 2, name: "Week-2", pdf: "output/pdf/BDM_week_2_QP.pdf", size: "4 MB" },
-  { id: 3, name: "Week-3", pdf: "output/pdf/BDM_week_3_QP.pdf", size: "30 KB" },
-  { id: 4, name: "Week-4", pdf: "output/pdf/BDM_week_4_QP.pdf", size: "429 KB" },
-  { id: 5, name: "Week-5", pdf: "output/pdf/BDM_week_5_QP.pdf", size: "29 KB" },
-  { id: 6, name: "Week-6", pdf: "output/pdf/BDM_week_6_QP.pdf", size: "29 KB" },
-  { id: 7, name: "Week-7", pdf: "output/pdf/BDM_week_7_QP.pdf", size: "303 KB" },
-  { id: 8, name: "Week-8", pdf: "output/pdf/BDM_week_8_QP.pdf", size: "356 KB" },
-  { id: 9, name: "Week-9", pdf: "output/pdf/BDM_week_9_QP.pdf", size: "185 KB" },
-  { id: 10, name: "Week-10", pdf: "output/pdf/BDM_week_10_QP.pdf", size: "19 KB" },
-  { id: 12, name: "Week-12", pdf: "output/pdf/BDM_week_12_QP.pdf", size: "12 KB" },
-  { id: 13, name: "Older Syllabus", pdf: "output/pdf/BDM_week_13_QP.pdf", size: "8 MB" }
+  { id: 1, name: "Week-1", pdf: "output/pdf/BDM_week_1_QP.pdf", size: "192 KB" },
+  { id: 2, name: "Week-2", pdf: "output/pdf/BDM_week_2_QP.pdf", size: "2 MB" },
+  { id: 3, name: "Week-3", pdf: "output/pdf/BDM_week_3_QP.pdf", size: "33 KB" },
+  { id: 4, name: "Week-4", pdf: "output/pdf/BDM_week_4_QP.pdf", size: "428 KB" },
+  { id: 5, name: "Week-5", pdf: "output/pdf/BDM_week_5_QP.pdf", size: "38 KB" },
+  { id: 6, name: "Week-6", pdf: "output/pdf/BDM_week_6_QP.pdf", size: "44 KB" },
+  { id: 7, name: "Week-7", pdf: "output/pdf/BDM_week_7_QP.pdf", size: "245 KB" },
+  { id: 8, name: "Week-8", pdf: "output/pdf/BDM_week_8_QP.pdf", size: "292 KB" },
+  { id: 9, name: "Week-9", pdf: "output/pdf/BDM_week_9_QP.pdf", size: "172 KB" },
+  { id: 10, name: "Week-10", pdf: "output/pdf/BDM_week_10_QP.pdf", size: "24 KB" },
+  { id: 12, name: "Week-12", pdf: "output/pdf/BDM_week_12_QP.pdf", size: "14 KB" },
+  { id: 13, name: "Older Syllabus", pdf: "output/pdf/BDM_week_13_QP.pdf", size: "5 MB" }
 ];
-const PDF_VERSION = "535f227a455f";
+const PDF_VERSION = "22f2ba2735b2";
 const pdfUrl = week => `${week.pdf}?v=${PDF_VERSION}`;
 
 // App State
@@ -50,6 +50,11 @@ const PDF_MEMORY_LIMIT = 3;
 const pdfMemory = new Map(); // PDF url -> object URL of the downloaded file
 let pdfSlowTimer = null;
 let pdfAbort = null;
+
+// Scratch-to-reveal reader (scratch.html): answers stay covered until scratched.
+// Set to false to go back to the browser's own PDF viewer.
+const USE_SCRATCH_READER = true;
+document.body.classList.toggle("reader-on", USE_SCRATCH_READER); // the reader has its own bar
 
 const pdfStatus = document.createElement("div");
 pdfStatus.className = "pdf-status";
@@ -115,6 +120,16 @@ async function loadPdf(week) {
   clearTimeout(pdfSlowTimer);
   pdfAbort?.abort();
   const url = resolvePdf(week);
+
+  if (USE_SCRATCH_READER) {
+    const readerUrl = `scratch.html?week=${week.id}&v=${PDF_VERSION}`;
+    hidePdfStatus();
+    pdfFrame.hidden = false;
+    if (pdfFrame.dataset.src === readerUrl) return; // this week is already open
+    pdfFrame.dataset.src = readerUrl;
+    pdfFrame.src = readerUrl;
+    return;
+  }
 
   if (!canShowPdfInline) {
     pdfFrame.removeAttribute("src");
@@ -189,10 +204,8 @@ const currentWeekTitle = document.getElementById("currentWeekTitle");
 const btnCollapseDrawer = document.getElementById("btnCollapseDrawer");
 const btnHeaderHome = document.getElementById("btnHeaderHome");
 const btnPdfHome = document.getElementById("btnPdfHome");
-const btnToggleDrawer = document.getElementById("btnToggleDrawer");
 
 const btnDownloadPdf = document.getElementById("btnDownloadPdf");
-const btnNewTabPdf = document.getElementById("btnNewTabPdf");
 const btnFullscreenPdf = document.getElementById("btnFullscreenPdf");
 const subjectLinks = document.getElementById("subjectLinks");
 const subjectScrollPrev = document.getElementById("subjectScrollPrev");
@@ -289,8 +302,8 @@ function renderCollapsedRail() {
     const btn = document.createElement("button");
     btn.className = `rail-btn ${week.id === currentWeekId ? "active" : ""}`;
     btn.setAttribute("data-rail-week-id", week.id);
-    btn.title = week.name;
-    btn.textContent = `W${week.id}`;
+    btn.title = `${week.name}`;
+    btn.textContent = week.id === 13 ? "Old" : `W${week.id}`;
     btn.addEventListener("click", () => selectWeek(week.id));
     collapsedRailItems.appendChild(btn);
   });
@@ -321,7 +334,7 @@ function selectWeek(weekId) {
 
   // Update PDF viewer
   loadPdf(week);
-  currentWeekTitle.textContent = week.name;
+  currentWeekTitle.textContent = `${week.name}`;
   pdfFrame.title = `IITM BDM ${week.name} questions and answer key`;
 
   // Update active state in Drawer buttons
@@ -405,10 +418,6 @@ function attachEventListeners() {
     btnPdfHome.addEventListener("click", returnToCenter);
   }
 
-  if (btnToggleDrawer) {
-    btnToggleDrawer.addEventListener("click", () => toggleDrawer());
-  }
-
   // PDF Action Controls
   if (btnDownloadPdf) {
     btnDownloadPdf.addEventListener("click", () => {
@@ -420,14 +429,6 @@ function attachEventListeners() {
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-    });
-  }
-
-  if (btnNewTabPdf) {
-    btnNewTabPdf.addEventListener("click", () => {
-      const week = WEEKS_DATA.find(w => w.id === currentWeekId);
-      if (!week) return;
-      window.open(pdfUrl(week), "_blank");
     });
   }
 
