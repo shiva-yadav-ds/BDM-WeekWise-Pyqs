@@ -14,7 +14,7 @@ for (const width of [1280,390]) {
   const context=vm.createContext({document,window,URLSearchParams,console,navigator:{},URL,setTimeout,clearTimeout,performance});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../app.js'),'utf8'),context);
   vm.runInContext('init()',context);
-  assert.equal(els.drawerWeeksList.children.length,12);
+  assert.equal(els.drawerWeeksList.children.length,13);   // 11 weeks, Older Syllabus and Question Analysis
   for(const w of [1,2,3,4,5,6,7,8,9,10,12,13]){
     vm.runInContext(`selectWeek(${w})`,context);
     const pdf=`output/pdf/BDM_week_${w}_QP.pdf`;
